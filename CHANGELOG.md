@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.0 – 2026-11-27
+Prüfprotokoll der Datenwege (§ 8b, Regel 18): Datenklassen D0 bis D4, Datenwege-Plan vor dem Start, Feld „eigene Wirkung" der Prüfung, offene Löschpunkte; Protokolldatei über `scripts/log_run.ps1` (lokal, nicht im Repo). Rechtliche Quellenbindung mit Belegstufen P/S/E (Regel 19) und Korrekturen am Internetrecht-Raster (§ 2.9): Drittinhalte nach Art. 6 DSGVO statt § 25 TDDDG, Local-Storage nach § 25, BFSG-Informationen statt „Barrierefreiheitserklärung" für private Anbieter, keine Norm für Sicherheits-Header, Wortlaut vor Beschreibung bei AGB, keine feste Zwei-Klick-Regel beim Impressum, dynamisch eingebettete Inhalte nicht als „leer" werten.
+
 ## v1.4.0 – 2026-11-27
 Fließtext-Erklärung zu jedem geprüften Bereich (§ 8a, Regel 17): was gefunden wurde (mit Beleg), was es bedeutet, wie sicher es ist, was zu tun ist. Bereiche ohne Befund oder ohne Quelle mit je einem Satz. Kein neuer Befund im Fließtext, Abgleich gegen die Karte in der Selbst-Falsifikation.
 

@@ -1,0 +1,25 @@
+{
+  "datum": "2026-01-01",
+  "uhrzeit": "nicht erfasst",
+  "modus": "EXT",
+  "objekt": "Beispielseite (Fremdplattform, nur von aussen)",
+  "karte": "karte_beispiel.md",
+  "datenwege_plan": [
+    "D0 oeffentlich: extern erlaubt",
+    "D1 geschuetzte Inhalte: nur lokal, extern nur Kennzahlen",
+    "D2 Zugangsdaten: nie lesen, nie extern",
+    "D3 personenbezogen: weglassen oder schwaerzen",
+    "D4 eigene Befunde: extern erlaubt"
+  ],
+  "schritte": [
+    { "werkzeug": "curl", "klasse": "D0", "ziel": "example.com", "ort": "lokal", "angemeldet": "nein", "cookies": "nein" }
+  ],
+  "modell": { "name": "Beispielmodell", "anbieter": "Beispielanbieter", "ort": "Cloud", "verliess_geraet": "Auszuege und Befunde" },
+  "eigene_wirkung": [ "Seite loeste beim Laden Anfragen an Drittdienste aus (IP des Pruefers)" ],
+  "personenbezug": "nicht erfasst",
+  "zugangsdaten": "nicht gelesen",
+  "abweichungen": [],
+  "ablage": [ "Pfad der Ergebnisse, Aufbewahrung" ],
+  "weitergabe": [ "nur lokal" ],
+  "offene_loeschpunkte": []
+}

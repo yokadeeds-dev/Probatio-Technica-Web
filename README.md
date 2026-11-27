@@ -29,6 +29,16 @@ In Claude Code als Subagent `ptc-web`:
 
 PTcW misst nicht selbst (Lighthouse, axe, Header-Scanner laufen separat) und liest keine `.env`-Dateien.
 
+## Protokoll der Datenwege
+Jede Karte endet mit einem Block „Prüfprotokoll": welches Werkzeug lief, welche Datenklasse (D0 öffentlich bis D4 eigene Befunde) wohin ging, welches Modell die Daten gesehen hat, was die Prüfung selbst an der geprüften Seite ausgelöst hat und was noch zu löschen ist. Den Block übernimmt der Aufrufer in die lokale Protokolldatei:
+
+```powershell
+.\scripts\log_run.ps1 -InputFile entry.json   # Vorlage: scripts\log_entry.example.json
+.\scripts\log_run.ps1 -Show                   # letzte Einträge anzeigen
+```
+
+Das Protokoll liegt unter `logs/ptcw/` und ist nicht im Repo (`.gitignore`). Es enthält nie Inhalte, Zugangsdaten oder personenbezogene Werte.
+
 ## Haftungshinweis
 PTcW liefert Prüfpunkte, keine Rechtsberatung und keine Garantie für Vollständigkeit oder Richtigkeit. Rechtliche Hinweise (Datenschutz, Internetrecht, Barrierefreiheit) nennen Normen als Orientierung, der Rechtsstand kann sich geändert haben. Befunde sind vor einer Entscheidung selbst oder von Fachleuten zu prüfen. Nutzung auf eigene Verantwortung.
 
