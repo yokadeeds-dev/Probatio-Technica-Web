@@ -4,7 +4,7 @@ Nur lesendes Prüfwerkzeug für Webseiten und Web-Apps, als Claude-Code-Subagent
 
 - **Ebenen:** Element · Seite/Route · Schnittstelle · laufende Seite · Plan/Meta
 - **Querachsen:** Nebenläufigkeit · Lebenszyklus (inkl. Deploy/Cache) · Ressourcen (Core Web Vitals, Bundle, Server, Kosten) · Fehlerarten
-- **Web-Achsen:** Sicherheit (OWASP) · Datenschutz (DSGVO-Prüfpunkte) · Barrierefreiheit (WCAG 2.2 AA) · Auffindbarkeit
+- **Web-Achsen:** Sicherheit (OWASP) · Datenschutz (DSGVO-Prüfpunkte) · Internetrecht (Prüfpunkte, z. B. Impressum, Widerruf, AGB, BFSG) · Barrierefreiheit (WCAG 2.2 AA) · Auffindbarkeit
 - **Werkzeuge:** Schnittstellen-Matrix · Plan gegen Ist · Zustandspfade · Livegang-Pflichtliste
 - **Quellen-Bindung:** jede Aussage trägt eine Belegklasse (verankert, Selbstauskunft, Test/Messung, unverifiziert)
 
@@ -27,6 +27,9 @@ In Claude Code als Subagent `ptc-web`:
 | `PTcW:LITE <Plan/Repo>` | statische Seite, Landingpage, kleiner Plan (Default) |
 
 PTcW misst nicht selbst (Lighthouse, axe, Header-Scanner laufen separat) und liest keine `.env`-Dateien.
+
+## Haftungshinweis
+PTcW liefert Prüfpunkte, keine Rechtsberatung und keine Garantie für Vollständigkeit oder Richtigkeit. Rechtliche Hinweise (Datenschutz, Internetrecht, Barrierefreiheit) nennen Normen als Orientierung, der Rechtsstand kann sich geändert haben. Befunde sind vor einer Entscheidung selbst oder von Fachleuten zu prüfen. Nutzung auf eigene Verantwortung.
 
 ## Dateien
 
