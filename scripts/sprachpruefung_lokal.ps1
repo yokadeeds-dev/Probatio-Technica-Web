@@ -12,12 +12,25 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 $g = [System.IO.File]::ReadAllText($Glossar, $utf8) | ConvertFrom-Json
 $rows = New-Object System.Collections.ArrayList
 
+# Quotes contain WHOLE WORDS only: cut at word boundaries, never in the middle of a word.
 function Get-Context([string]$text, [int]$index, [int]$len) {
-    $start = [Math]::Max(0, $index - 20)
-    $end = [Math]::Min($text.Length, $index + $len + 20)
-    $c = $text.Substring($start, $end - $start) -replace '\s+', ' '
-    if ($c.Length -gt 60) { $c = $c.Substring(0, 60) }
-    return $c.Trim()
+    $start = [Math]::Max(0, $index - 28)
+    $end = [Math]::Min($text.Length, $index + $len + 28)
+    while ($start -gt 0 -and $start -lt $index -and -not [char]::IsWhiteSpace($text[$start - 1])) { $start++ }
+    while ($end -lt $text.Length -and $end -gt ($index + $len) -and -not [char]::IsWhiteSpace($text[$end])) { $end-- }
+    $c = ($text.Substring($start, $end - $start) -replace '\s+', ' ').Trim()
+    if ($c.Length -gt 90) {
+        $cut = $c.LastIndexOf(' ', 90)
+        if ($cut -gt 0) { $c = $c.Substring(0, $cut) }
+    }
+    return $c
+}
+function Get-WholeWord([string]$text, [int]$index, [int]$len) {
+    $s = $index
+    while ($s -gt 0 -and [char]::IsLetterOrDigit($text[$s - 1])) { $s-- }
+    $e = $index + $len
+    while ($e -lt $text.Length -and [char]::IsLetterOrDigit($text[$e])) { $e++ }
+    return $text.Substring($s, $e - $s)
 }
 function Add-Row([string]$topic, [string]$lang, [string]$kind, [string]$wrong, [string]$right, [string]$ctx) {
     [void]$rows.Add([pscustomobject]@{ Thema = $topic; Sprache = $lang; Art = $kind; Fehlwort = $wrong; Korrektur = $right; Kontext = $ctx })
@@ -49,7 +62,8 @@ foreach ($f in $files) {
         foreach ($p in @($g.de_muster)) {
             if (-not $p) { continue }
             foreach ($m in [regex]::Matches($text, [string]$p.regex, 'Multiline')) {
-                Add-Row $topic $lang ([string]$p.art) $m.Value.Trim() ([string]$p.richtig) (Get-Context $text $m.Index $m.Length)
+                $shown = if ([string]$p.art -eq 'angeklebtes Wort') { Get-WholeWord $text $m.Index $m.Length } else { $m.Value.Trim() }
+                Add-Row $topic $lang ([string]$p.art) $shown ([string]$p.richtig) (Get-Context $text $m.Index $m.Length)
             }
         }
         if ($g.PSObject.Properties['sie_du']) {
@@ -63,7 +77,7 @@ foreach ($f in $files) {
 $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine('# Fehlerliste aus der lokalen Sprachpruefung')
 [void]$sb.AppendLine('')
-[void]$sb.AppendLine('Erzeugt von scripts/sprachpruefung_lokal.ps1 ohne Modell, nur nach Glossar und Mustern. Kontext hoechstens 60 Zeichen. Die Rohtexte liegen im Ordner roh und wurden nicht ausgegeben.')
+[void]$sb.AppendLine('Erzeugt von scripts/sprachpruefung_lokal.ps1 ohne Modell, nur nach Glossar und Mustern. Kontext nur ganze Woerter, hoechstens etwa 90 Zeichen. Die Rohtexte liegen im Ordner roh und wurden nicht ausgegeben.')
 [void]$sb.AppendLine('')
 [void]$sb.AppendLine(('Dateien gelesen: {0}; Treffer: {1}' -f @($files).Count, $rows.Count))
 [void]$sb.AppendLine('')

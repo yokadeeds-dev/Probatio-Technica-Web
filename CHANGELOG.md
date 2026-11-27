@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.6.1 – 2026-11-27
+Regel 20: Zitate, Fehlwörter und Kontextzeilen nur mit ganzen Wörtern. Die lokale Sprachprüfung schneidet an Wortgrenzen und gibt Fehlwörter ganz aus. Neu: `scripts/md_zu_html.mjs` wandelt einen Markdown-Bericht in eine HTML-Datei mit echten Tabellen (große Schrift, hoher Kontrast, heller und dunkler Modus, druckfreundlich).
+
 ## v1.6.0 – 2026-11-27
 Datenweg-Modus OFFEN oder LOKAL (§ 7a) als Suffix am Prüfmodus (`PTcW:EXT:LOKAL`): eigene Seiten und öffentliche Inhalte normal (OFFEN), Fremdplattformen, Login-Bereiche und geschützte oder personenbezogene Inhalte lokal (LOKAL, nur D0 und D4 an ein Cloud-Modell). Hilfsskripte: `holen_text.mjs` (Text lokal aus angemeldetem Chrome holen, nur Zählwerte ausgeben), `sprachpruefung_lokal.ps1` (Fehlerliste ohne Modell nach Glossar), `lh_ableiten.ps1` (nur Lighthouse-Kennzahlen), `header_scan.mjs` (Header ja/nein).
 
