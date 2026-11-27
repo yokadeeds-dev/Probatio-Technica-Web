@@ -1,0 +1,39 @@
+# Probatio Technica Web (PTcW)
+
+Nur lesendes Prüfwerkzeug für Webseiten und Web-Apps, als Claude-Code-Subagent. PTcW prüft einen Plan oder eine teilweise umgesetzte Fassung (statische Seite, CMS, Shop, Frontend + API + DB) vom einzelnen Seitenelement bis zum laufenden Betrieb und liefert PASS/FAIL/OFFEN mit einer konkreten Korrekturliste. Keine Punktzahl, keine Rechtsberatung.
+
+- **Ebenen:** Element · Seite/Route · Schnittstelle · laufende Seite · Plan/Meta
+- **Querachsen:** Nebenläufigkeit · Lebenszyklus (inkl. Deploy/Cache) · Ressourcen (Core Web Vitals, Bundle, Server, Kosten) · Fehlerarten
+- **Web-Achsen:** Sicherheit (OWASP) · Datenschutz (DSGVO-Prüfpunkte) · Barrierefreiheit (WCAG 2.2 AA) · Auffindbarkeit
+- **Werkzeuge:** Schnittstellen-Matrix · Plan gegen Ist · Zustandspfade · Livegang-Pflichtliste
+- **Quellen-Bindung:** jede Aussage trägt eine Belegklasse (verankert, Selbstauskunft, Test/Messung, unverifiziert)
+
+Abgeleitet aus [Probatio Technica (PTc)](https://github.com/yokadeeds-dev/Probatio-Technica), eigenständig für Web-Projekte.
+
+## Benutzung
+
+```powershell
+.\scripts\deploy.ps1   # nach ~/.claude/agents/ptc-web.md kopieren (mit Backup)
+```
+
+In Claude Code als Subagent `ptc-web`:
+
+| Befehl | Wann |
+|---|---|
+| `PTcW:PLAN <Plan>` | Plan fertig, Umsetzung nicht begonnen |
+| `PTcW:IST <Plan/Repo>` | mitten in der Umsetzung oder vor Livegang |
+| `PTcW:EXT <Erfassungsdatei>` | Seite ohne Plan/Code, nur von außen erfasst |
+| `PTcW:VERIFY <Karte>` | Befunde einer bestehenden Karte nachprüfen |
+| `PTcW:LITE <Plan/Repo>` | statische Seite, Landingpage, kleiner Plan (Default) |
+
+PTcW misst nicht selbst (Lighthouse, axe, Header-Scanner laufen separat) und liest keine `.env`-Dateien.
+
+## Dateien
+
+| Pfad | Inhalt |
+|---|---|
+| `agent/ptc-web.md` | maßgebliche Fassung des Agenten (Anleitung und Spezifikation zugleich) |
+| `scripts/deploy.ps1` | kopiert nach `~/.claude/agents/ptc-web.md`, vorher Backup |
+| `CHANGELOG.md` | Versionen |
+
+Autor: Yoka
