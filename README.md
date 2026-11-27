@@ -7,6 +7,7 @@ Nur lesendes Prüfwerkzeug für Webseiten und Web-Apps, als Claude-Code-Subagent
 - **Web-Achsen:** Sicherheit (OWASP) · Datenschutz (DSGVO-Prüfpunkte) · Internetrecht (Prüfpunkte, z. B. Impressum, Widerruf, AGB, BFSG) · Barrierefreiheit (WCAG 2.2 AA) · Auffindbarkeit
 - **Werkzeuge:** Schnittstellen-Matrix · Plan gegen Ist · Zustandspfade · Livegang-Pflichtliste
 - **Quellen-Bindung:** jede Aussage trägt eine Belegklasse (verankert, Selbstauskunft, Test/Messung, unverifiziert)
+- **Fließtext je Bereich:** zu jedem geprüften Bereich ein kurzer Absatz in einfachen Worten (was gefunden, was es bedeutet, wie sicher, was zu tun ist)
 
 Abgeleitet aus [Probatio Technica (PTc)](https://github.com/yokadeeds-dev/Probatio-Technica), eigenständig für Web-Projekte.
 

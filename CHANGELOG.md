@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.0 – 2026-11-27
+Fließtext-Erklärung zu jedem geprüften Bereich (§ 8a, Regel 17): was gefunden wurde (mit Beleg), was es bedeutet, wie sicher es ist, was zu tun ist. Bereiche ohne Befund oder ohne Quelle mit je einem Satz. Kein neuer Befund im Fließtext, Abgleich gegen die Karte in der Selbst-Falsifikation.
+
 ## v1.3.0 – 2026-11-27
 Neue Querachse Internetrecht (§ 2.9): Anbieterkennzeichnung, Verbraucherverträge im Netz, AGB-Auffälligkeiten, Barrierefreiheitsgesetz, Urheber-/Lizenzrecht, Werberecht, Plattform- und KI-Pflichten. Haftungsausschluss ausdrücklich keine Pflicht. Befundregeln mit Rechtsstand-Vorbehalt, Vorentscheidung (7), Livegang-Liste um AGB und Widerruf ergänzt. Zeichenkodierung der Genealogie-Zeilen v1.1 und v1.2 repariert.
 
