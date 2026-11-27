@@ -3,6 +3,7 @@
 # Example:
 #   .\scripts\run_local.ps1 -Capture C:\path\erfassung.md -Model gemma3:12b -Out C:\path\karte_gemma.md
 # Remote machine: -Endpoint http://HOSTNAME:11434
+# macOS/Linux: run with PowerShell 7 (pwsh), same parameters.
 param(
     [Parameter(Mandatory = $true)][string]$Capture,
     [Parameter(Mandatory = $true)][string]$Out,
@@ -15,7 +16,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-$agent = Join-Path $repo 'agent\ptc-web.md'
+$agent = Join-Path (Join-Path $repo 'agent') 'ptc-web.md'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 $raw = [System.IO.File]::ReadAllText($agent, $utf8)
