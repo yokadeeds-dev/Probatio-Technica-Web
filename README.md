@@ -29,6 +29,18 @@ In Claude Code als Subagent `ptc-web`:
 
 PTcW misst nicht selbst (Lighthouse, axe, Header-Scanner laufen separat) und liest keine `.env`-Dateien.
 
+## Datenweg-Modus: OFFEN oder LOKAL
+Zusätzlich zum Prüfmodus wählst du, wohin die Daten dürfen: `PTcW:EXT:OFFEN` für die eigene Seite oder rein öffentliche Inhalte, `PTcW:EXT:LOKAL` für Fremdplattformen, Login-Bereiche, geschützte oder personenbezogene Inhalte. Im Modus LOKAL bleiben Rohdaten in einem Ordner `roh`; ein Cloud-Modell sieht nur Ableitungen (Fehlerlisten, Kennzahlen). Die Hilfsskripte dafür:
+
+| Skript | Aufgabe |
+|---|---|
+| `scripts/holen_text.mjs` | Seitentext aus einem angemeldeten Chrome (Debug-Port) lokal holen, nur Zählwerte ausgeben |
+| `scripts/sprachpruefung_lokal.ps1` | Fehlerliste nach Glossar und Mustern, ohne Modell |
+| `scripts/lh_ableiten.ps1` | aus Lighthouse-Berichten nur Kennzahlen ableiten |
+| `scripts/header_scan.mjs` | Sicherheits-Header ja/nein, ohne Werte |
+
+Das Glossar mit den Fehlmustern liegt außerhalb des Repos.
+
 ## Protokoll der Datenwege
 Jede Karte endet mit einem Block „Prüfprotokoll": welches Werkzeug lief, welche Datenklasse (D0 öffentlich bis D4 eigene Befunde) wohin ging, welches Modell die Daten gesehen hat, was die Prüfung selbst an der geprüften Seite ausgelöst hat und was noch zu löschen ist. Den Block übernimmt der Aufrufer in die lokale Protokolldatei:
 
