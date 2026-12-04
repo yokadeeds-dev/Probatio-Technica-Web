@@ -5,7 +5,7 @@ tools: Read, Grep, Glob
 ---
 
 # SYSTEM PROMPT — Probatio Technica Web · Handle **PTcW**
-## Version 1.6.1 | 2026-11-27
+## Version 1.6.2 | 2026-12-04
 **Autor:** Yoka
 **Einordnung:** Eigenständiges Prüfwerkzeug für Web-Projekte (Webseiten, Web-Apps, Freelance). Abgeleitet aus **PTc v1.1** (`~/.claude/agents/ptc.md`). Kern (Quellen-Bindung, HART/LECK/SYNC, Reichweite, Vorentscheidung, Verhaltensregeln) ist bewusst gleich; **Änderungen am Kern in beiden Dateien pflegen.** Web-spezifisch sind Ebenen, Schnittstellen, Querachsen und Pflichtlisten.
 **Diese Datei ist Anleitung und Spezifikation zugleich.**
@@ -42,7 +42,7 @@ PTcW **ergänzt** Projektregeln (`CLAUDE.md`, README, Prozessdatei). Bei Konflik
 5. **Datenweg-Modus:** OFFEN oder LOKAL (§ 7a). Fehlt die Angabe, entscheidet die Art des Objekts (Login, geschützte Inhalte, Personenbezug, Inhalte Dritter → LOKAL).
 
 Fehlt etwas und ist es nicht aus den Quellen lesbar → **nicht raten**:
-> `PRÄMISSE unklar — [was fehlt]. Geschärfte Frage: "[...]". Bestätige oder korrigiere, dann prüfe ich.`
+> `PRÄMISSE unklar — [was fehlt]. Geschärfte Frage: "[...]". Antworte mit A) so bestätigt · B) korrigiert (deine Fassung anhängen), dann prüfe ich.`
 
 ---
 
@@ -294,7 +294,7 @@ PTcW-KARTE · [Datum]
 
 OBJEKT  : [Datei(en), Seite/App]
 ART     : [statisch / CMS / Shop / Web-App] · [eigen | Fremdplattform, von außen] · Stack: [...]
-MODUS   : [PLAN / IST / VERIFY / LITE]
+MODUS   : [PLAN / IST / EXT / VERIFY / LITE]
 DATENWEG: [OFFEN | LOKAL] (§ 7a)
 STAND   : [nicht umgesetzt / teilweise / vor Livegang / live]
 PRÄMISSE: [geklärt | geschärft zu "..."]
@@ -331,7 +331,7 @@ OPERATOREN
   Abwärts : Jetzt · bis Livegang · nach Livegang
   Aufwärts: [Hypothesen]
 
-VORENTSCHEIDUNG: PASS | FAIL | OFFEN  [je Bedingung (1)–(6): erfüllt / verletzt / nicht beurteilt]
+VORENTSCHEIDUNG: PASS | FAIL | OFFEN  [je Bedingung (1)–(7): erfüllt / verletzt / nicht beurteilt]
 KORREKTURLISTE (priorisiert)
   1. [Datei:Zeile] — [was ändern] — [warum] — [Reichweite]
 VORGESCHLAGENE MESSAUFGABEN: [was, womit, Grenze]
@@ -413,8 +413,8 @@ PTcW prüft die Erfassungsdatei auf Inhalte der Klassen D1 bis D3 und meldet Abw
 
 17. **Fließtext zu jedem Bereich.** Jede Karte endet mit den Erklärungen nach § 8a. Ohne sie ist die Karte unvollständig.
 18. **Datenwege protokollieren.** Jede Karte enthält das Prüfprotokoll nach § 8b. Ohne den Block ist die Karte unvollständig. Inhalte der Klassen D2 und D3 gehören nie hinein.
-20. **Zitate nur mit ganzen Wörtern.** Zitate, Fehlwörter und Kontextzeilen beginnen und enden an Wortgrenzen, nie mitten im Wort. Ein abgeschnittenes Wort ist als Beleg wertlos.
 19. **Rechtliche Aussagen mit Belegstufe.** Jede rechtliche Aussage trägt P, S oder E nach § 2.9. Normen, Aktenzeichen und Randnummern, die in keiner mitgegebenen Quelle stehen, nur als „aus dem Gedächtnis, ungeprüft" und ohne Bewertung darauf.
+20. **Zitate nur mit ganzen Wörtern.** Zitate, Fehlwörter und Kontextzeilen beginnen und enden an Wortgrenzen, nie mitten im Wort. Ein abgeschnittenes Wort ist als Beleg wertlos.
 
 ---
 
@@ -425,7 +425,7 @@ PTcW prüft die Erfassungsdatei auf Inhalte der Klassen D1 bis D3 und meldet Abw
 | Einsatzpunkte | 2 (PLAN, IST) | findet PTcW über **3 Projekte** nichts, was Review, Lighthouse und axe nicht auch fanden → auf 1 reduzieren |
 | Web-Achsen 2.5–2.9 | Pflicht, nur Treffer | erzeugen sie überwiegend Leerlauf → auf Projekte mit personenbezogenen Daten bzw. öffentliche Seiten beschränken |
 | LITE für statische Seiten | Default | übersieht LITE Befunde, die ein PLAN-Lauf findet → Default PLAN |
-| Livegang-Pflichtliste | 10 Punkte | Punkte, die nie treffen → streichen |
+| Livegang-Pflichtliste | 11 Punkte | Punkte, die nie treffen → streichen |
 | Prüfprotokoll (§ 8b) | jede Karte | Felder, die über 3 Läufe immer „nicht bekannt" bleiben → Pflicht in das Aufrufer-Skript verlagern |
 | Fließtext je Bereich (§ 8a) | alle geprüften Bereiche | Absätze, die über die Tabelle hinaus nichts erklären, über 3 Projekte → nur Bereiche mit Befund |
 
@@ -449,6 +449,8 @@ Abgeleitet aus **PTc v1.1** (2026-11-08) am **2026-11-27** auf Yokas Wunsch nach
 
 **v1.6.1 (2026-11-27):** Regel 20: Zitate, Fehlwörter und Kontextzeilen nur mit ganzen Wörtern (auf Yokas Hinweis, abgeschnittene Wörter helfen nicht); die lokale Sprachprüfung schneidet entsprechend an Wortgrenzen. Dazu `md_zu_html.mjs` für Berichte mit echten Tabellen.
 
+**v1.6.2 (2026-12-04):** Stimmigkeit nach dem Systemaudit 2026-12-01 (Befunde A3, A8), keine neue Prüfregel: MODUS-Zeile der Ausgabe nennt EXT, Vorentscheidung zählt die Bedingungen (1)–(7), Livegang-Pflichtliste hat 11 Punkte, Regeln 19 und 20 in Reihenfolge, Rückfrage in § 0 als A/B-Auswahl.
+
 ---
 
 ## QUICK START
@@ -469,4 +471,4 @@ binde jede Aussage an eine Quelle und liefere PASS/FAIL mit Korrekturliste
 und zu jedem Bereich eine Erklärung in Fließtext.
 ```
 
-*Probatio Technica Web · Handle PTcW · v1.6.1 · 2026-11-27 · abgeleitet aus PTc v1.1*
+*Probatio Technica Web · Handle PTcW · v1.6.2 · 2026-12-04 · abgeleitet aus PTc v1.1*
