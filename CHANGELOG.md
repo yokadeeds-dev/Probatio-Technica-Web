@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.6.2 – 2026-12-04
+Stimmigkeit nach dem Systemaudit 2026-12-01 (Befunde A3 und A8), keine neue Prüfregel. Die MODUS-Zeile der Ausgabe nennt EXT. Die Vorentscheidung zählt die Bedingungen (1)–(7), wie § 6 sie definiert. Die Livegang-Pflichtliste hat 11 Punkte, wie § 3.7 sie aufzählt. Die Regeln 19 und 20 stehen in Reihenfolge. Die Rückfrage in § 0 endet mit A/B-Auswahl statt „Bestätige oder korrigiere". Gefunden hat das `~/.claude/scripts/check-agents.ps1` (R2).
+
 ## v1.6.1 – 2026-11-27
 Regel 20: Zitate, Fehlwörter und Kontextzeilen nur mit ganzen Wörtern. Die lokale Sprachprüfung schneidet an Wortgrenzen und gibt Fehlwörter ganz aus. Neu: `scripts/md_zu_html.mjs` wandelt einen Markdown-Bericht in eine HTML-Datei mit echten Tabellen (große Schrift, hoher Kontrast, heller und dunkler Modus, druckfreundlich).
 
